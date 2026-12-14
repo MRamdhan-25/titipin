@@ -638,57 +638,6 @@ document.addEventListener("click", (e) => {
 // Initial render
 commitAndRender();
 
-// Backup: Export JSON
-document.getElementById("btn-export-json").addEventListener("click", () => {
-  const payload = JSON.stringify(state, null, 2);
-  const blob = new Blob([payload], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  const dateStr = new Date().toISOString().slice(0, 10);
-  a.href = url;
-  a.download = `titipin-backup-${dateStr}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast("✓ Cadangan data JSON berhasil diunduh");
-});
-
-// Restore: Import JSON
-const inputImport = document.getElementById("input-import-json");
-document.getElementById("btn-import-json").addEventListener("click", () => {
-  inputImport.value = "";
-  inputImport.click();
-});
-
-inputImport.addEventListener("change", (e) => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const parsed = JSON.parse(String(reader.result));
-      if (!parsed || !Array.isArray(parsed.orders)) {
-        showToast("✕ Format file JSON tidak valid");
-        return;
-      }
-      openConfirm(
-        "Pulihkan data dari file ini? Data pesanan saat ini akan diganti.",
-        () => {
-          state = {
-            orders: parsed.orders,
-            logs: Array.isArray(parsed.logs) ? parsed.logs : [],
-            categories: Array.isArray(parsed.categories) ? parsed.categories : [],
-            menus: Array.isArray(parsed.menus) ? parsed.menus : [],
-          };
-          showToast("✓ Data berhasil dipulihkan");
-        }
-      );
-    } catch {
-      showToast("✕ Gagal membaca file JSON");
-    }
-  };
-  reader.readAsText(file);
-});
-
 // Mobile Bottom Navigation
 document.querySelectorAll("[data-mobile-nav]").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -697,8 +646,6 @@ document.querySelectorAll("[data-mobile-nav]").forEach((btn) => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (action === "add") {
       openAddOrderModal();
-    } else if (action === "backup") {
-      document.getElementById("backup-section").scrollIntoView({ behavior: "smooth" });
     }
   });
 });
