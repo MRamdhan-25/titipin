@@ -1,4 +1,4 @@
-const CACHE_NAME = "titipin-cache-v2";
+const CACHE_NAME = "titipin-cache-v3";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -7,6 +7,8 @@ const ASSETS_TO_CACHE = [
   "./js/utils.js",
   "./js/storage.js",
   "./js/app.js",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
   "./icons/icon-192.svg",
   "./icons/icon-512.svg",
 ];
